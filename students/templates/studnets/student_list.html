@@ -12,6 +12,10 @@
         <a href="{% url 'student_update' student.id %}">
             <button>Edit</button>
         </a>
+
+        <a href="{% url 'student_delete' student.id %}">
+            <button>Delete</button>
+        </a>
     </li>
 {% endfor %}
 </ul>

@@ -1,0 +1,12 @@
+<h2>Rostdan ham o‘chirmoqchimisiz?</h2>
+
+<p>{{ student.name }} - {{ student.course }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Ha, o‘chirish</button>
+</form>
+
+<a href="{% url 'student_list' %}">
+    <button>Bekor qilish</button>
+</a>
