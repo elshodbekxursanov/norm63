@@ -1,0 +1,17 @@
+<h2>Studentlar</h2>
+
+<a href="{% url 'student_create' %}">
+    <button>+ Qo‘shish</button>
+</a>
+
+<ul>
+{% for student in students %}
+    <li>
+        {{ student.name }} - {{ student.course }}
+
+        <a href="{% url 'student_update' student.id %}">
+            <button>Edit</button>
+        </a>
+    </li>
+{% endfor %}
+</ul>
