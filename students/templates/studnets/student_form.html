@@ -1,23 +1,28 @@
-<h2>
-    {% if student %}Tahrirlash{% else %}Qo‘shish{% endif %}
-</h2>
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Student Form</h2>
 
 <form method="POST">
     {% csrf_token %}
 
-    <input type="text" name="name" placeholder="Name"
-           value="{{ student.name|default:'' }}"><br><br>
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ student.name|default:'' }}"><br><br>
 
-    <input type="number" name="age" placeholder="Age"
-           value="{{ student.age|default:'' }}"><br><br>
+    <label>Age:</label>
+    <input type="number" name="age" value="{{ student.age|default:'' }}"><br><br>
 
-    <input type="email" name="email" placeholder="Email"
-           value="{{ student.email|default:'' }}"><br><br>
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ student.email|default:'' }}"><br><br>
 
-    <input type="text" name="course" placeholder="Course"
-           value="{{ student.course|default:'' }}"><br><br>
+    <label>Course:</label>
+    <input type="text" name="course" value="{{ student.course|default:'' }}"><br><br>
 
     <button type="submit">
-        {% if student %}Yangilash{% else %}Saqlash{% endif %}
+        Saqlash
     </button>
+
 </form>
+
+{% endblock %}
