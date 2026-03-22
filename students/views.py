@@ -6,25 +6,19 @@ def student_list(request):
 
     students = Student.objects.all()
 
+    students_by_age = Student.objects.order_by('age')
+    students_by_name = Student.objects.order_by('name')
 
-    students_over_20 = Student.objects.filter(age__gt=20)
-
-    python_students = Student.objects.filter(course="Python")
-
-    ali_students = Student.objects.filter(name__icontains="ali")
-
-    last_5_students = Student.objects.order_by('-id')[:5]
+    youngest_student = Student.objects.order_by('age').first()
 
     context = {
         'students': students,
-        'students_over_20': students_over_20,
-        'python_students': python_students,
-        'ali_students': ali_students,
-        'last_5_students': last_5_students,
+        'students_by_age': students_by_age,
+        'students_by_name': students_by_name,
+        'youngest_student': youngest_student,
     }
 
     return render(request, 'students/student_list.html', context)
-
 
 
 def student_create(request):
